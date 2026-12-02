@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuarto de tu Mascota · Para Ti</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="dot-grid-layer" aria-hidden="true"></div>
+  <canvas id="dynamic-bg" aria-hidden="true"></canvas>
+
+  <div class="site-wrapper">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M12 21s-7-4.35-9.33-8.33C.9 9.63 2.52 5.5 6.3 4.65c2.2-.5 4.24.47 5.7 2.15 1.46-1.68 3.5-2.65 5.7-2.15 3.78.85 5.4 4.98 3.63 8.02C19 16.65 12 21 12 21z"/>
+            </svg>
+          </span>
+          <span>Para Ti</span>
+        </a>
+
+        <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Abrir menú">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+
+        <nav>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="tarjetas.html">Frases y Vales</a></li>
+            <li><a href="mascotas.html" class="active">Mascota</a></li>
+            <li><a href="juegos.html">Minijuegos</a></li>
+            <li><a href="actividades.html">Música y Planes</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="sound-toggle" type="button"></button>
+          <button class="icon-btn" id="theme-toggle" type="button"></button>
+          <button class="icon-btn accent-pill" data-open-author type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+            <span>Mis Frases</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="page-hero reveal">
+        <span class="sticker-tag">Compañero Nocturno</span>
+        <h1 style="font-size: clamp(2.1rem, 4.3vw, 3.25rem); margin: 0.7rem 0 0.75rem;">
+          Tu mascota mensajera entre países
+        </h1>
+        <p class="section-subtitle">
+          Escoge gatito, perrito o conejito, ponle nombre y accesorios en azul marino o morado. Cada vez que lo acaricies, alimentes o juegues con él, te entregará un recado escrito por mí.
+        </p>
+      </section>
+
+      <section class="pet-stage-layout reveal">
+        <div class="pet-room tape-corners">
+          <!-- Ventana al cielo nocturno y alfombra -->
+          <div class="pet-window">
+            <svg width="108" height="124" viewBox="0 0 108 124">
+              <circle cx="38" cy="36" r="14" fill="#fef3c7"/>
+              <circle cx="44" cy="33" r="12" fill="#131c46"/>
+              <circle cx="78" cy="28" r="2" fill="#fcd34d"/>
+              <circle cx="24" cy="76" r="1.5" fill="#d8b4fe"/>
+              <circle cx="84" cy="68" r="2" fill="#f472b6"/>
+              <line x1="54" y1="0" x2="54" y2="124" stroke="rgba(196,181,253,0.4)" stroke-width="2"/>
+              <line x1="0" y1="68" x2="108" y2="68" stroke="rgba(196,181,253,0.4)" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="pet-rug"></div>
+
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.5rem; z-index:2;">
+            <div>
+              <span class="sticker-tag" id="pet-mood-badge">Despierto</span>
+              <h2 id="pet-display-name" style="font-size:1.95rem; margin-top:0.35rem; color:#fff;">Nube</h2>
+            </div>
+            <span class="font-hand" style="font-size:1.42rem; color:var(--gold-star); max-width:210px;" id="pet-reaction-bubble">Tócame para hacerme mimos</span>
+          </div>
+
+          <div class="pet-canvas-area" id="pet-stage" title="Toca para acariciar">
+            <div class="pet-avatar-wrap" id="pet-avatar"></div>
+          </div>
+
+          <div style="z-index:2;">
+            <div style="display:flex; flex-wrap:wrap; gap:0.55rem; justify-content:center; margin-bottom:0.85rem;">
+              <button class="btn btn-rose btn-sm" id="btn-pet-cuddle" type="button">Acariciar</button>
+              <button class="btn btn-primary btn-sm" id="btn-pet-feed" type="button">Dar premio</button>
+              <button class="btn btn-secondary btn-sm" id="btn-pet-play" type="button">Jugar mariposa</button>
+              <button class="btn btn-secondary btn-sm" id="btn-pet-sleep" type="button">Siesta</button>
+            </div>
+
+            <div class="pet-stats-row">
+              <div class="stat-pill">
+                <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:#f7f3ff;">
+                  <span>Cariño</span><strong id="stat-affection">76%</strong>
+                </div>
+                <div class="stat-bar"><div class="stat-bar-fill" id="bar-affection" style="width:76%; background:#f472b6;"></div></div>
+              </div>
+              <div class="stat-pill">
+                <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:#f7f3ff;">
+                  <span>Pancita</span><strong id="stat-hunger">72%</strong>
+                </div>
+                <div class="stat-bar"><div class="stat-bar-fill" id="bar-hunger" style="width:72%; background:#fcd34d;"></div></div>
+              </div>
+              <div class="stat-pill">
+                <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:#f7f3ff;">
+                  <span>Energía</span><strong id="stat-energy">84%</strong>
+                </div>
+                <div class="stat-bar"><div class="stat-bar-fill" id="bar-energy" style="width:84%; background:#5eead4;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:1.45rem;">
+          <div class="notebook-paper pinned-card">
+            <span class="sticker-tag" style="color:#6d28d9; border-color:#c4b5fd;">Correo en patitas</span>
+            <h3 style="font-size:1.5rem; margin:0.55rem 0 0.35rem;">Recado que trajo tu mascota</h3>
+            <p id="pet-delivered-note" class="font-hand" style="font-size:1.68rem; color:#2e1065; line-height:1.32;">
+              Acaricia o dale un premio para que saque una cartita guardada para ti.
+            </p>
+          </div>
+
+          <div class="scrap-card">
+            <h3 style="font-size:1.35rem; margin-bottom:0.9rem;">Personaliza a tu compañero</h3>
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="pet-species">Especie</label>
+                <select class="select" id="pet-species">
+                  <option value="cat">Gatito (Michi)</option>
+                  <option value="dog">Perrito</option>
+                  <option value="bunny">Conejito</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="pet-name-input">Nombre</label>
+                <input class="input" id="pet-name-input" type="text" maxlength="20" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="pet-accessory">Accesorio</label>
+              <select class="select" id="pet-accessory">
+                <option value="bow">Moño morado</option>
+                <option value="scarf">Pañuelo azul marino</option>
+                <option value="crown">Coronita de estrellas</option>
+                <option value="glasses">Gafitas redondas</option>
+                <option value="none">Sin accesorio</option>
+              </select>
+            </div>
+
+            <form id="add-pet-note-form" style="margin-top:1rem; padding-top:1rem; border-top:1px dashed var(--border-subtle);">
+              <div class="form-group">
+                <label for="new-pet-note-input">Escribir nueva frase para que la mascota entregue</label>
+                <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+                  <input class="input" id="new-pet-note-input" type="text" placeholder="Ej. Nube dice que le das mucha curiosidad..." maxlength="160" style="flex:1 1 200px;" required />
+                  <button class="btn btn-primary btn-sm" type="submit">Guardar</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Mascota Mensajera · Universo Azul Marino &amp; Morado</span>
+        <a href="juegos.html" style="color:var(--rose-pop); text-decoration:none; font-weight:700;">Ir a jugar con tu mascota →</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/mascotas.js"></script>
+</body>
+</html>

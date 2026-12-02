@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Música, Oráculo y Planes · Para Ti</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="dot-grid-layer" aria-hidden="true"></div>
+  <canvas id="dynamic-bg" aria-hidden="true"></canvas>
+
+  <div class="site-wrapper">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M12 21s-7-4.35-9.33-8.33C.9 9.63 2.52 5.5 6.3 4.65c2.2-.5 4.24.47 5.7 2.15 1.46-1.68 3.5-2.65 5.7-2.15 3.78.85 5.4 4.98 3.63 8.02C19 16.65 12 21 12 21z"/>
+            </svg>
+          </span>
+          <span>Para Ti</span>
+        </a>
+
+        <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Abrir menú">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+
+        <nav>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="tarjetas.html">Frases y Vales</a></li>
+            <li><a href="mascotas.html">Mascota</a></li>
+            <li><a href="juegos.html">Minijuegos</a></li>
+            <li><a href="actividades.html" class="active">Música y Planes</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="sound-toggle" type="button"></button>
+          <button class="icon-btn" id="theme-toggle" type="button"></button>
+          <button class="icon-btn accent-pill" data-open-author type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+            <span>Mis Frases</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="page-hero reveal">
+        <span class="sticker-tag">Música, Cartas &amp; Cielo Compartido</span>
+        <h1 style="font-size: clamp(2.1rem, 4.3vw, 3.25rem); margin: 0.7rem 0 0.75rem;">
+          Tocadiscos nocturno, oráculo y buzón en avión de papel
+        </h1>
+        <p class="section-subtitle">
+          Pon a girar un vinilo con melodía suave, destapa una carta del oráculo holográfico, gira la ruleta de planes a distancia o envíame un mensaje de vuelta.
+        </p>
+      </section>
+
+      <!-- 1. TOCADISCOS RETRO CON AGUJA Y ECUALIZADOR -->
+      <section class="section reveal">
+        <div class="section-header">
+          <div>
+            <span class="sticker-tag">Vinilos con dedicatoria</span>
+            <h2 style="margin-top:0.45rem;">Melodías para escuchar entre países</h2>
+          </div>
+          <div style="display:flex; gap:0.55rem;">
+            <button type="button" class="btn btn-secondary btn-sm" id="stop-vinyl-btn">Pausar disco</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="toggle-add-song">+ Dedicar canción</button>
+          </div>
+        </div>
+
+        <div class="scrap-card turntable-layout tape-corners">
+          <div class="vinyl-deck" id="vinyl-deck">
+            <div class="tonearm" aria-hidden="true"></div>
+            <div class="vinyl-disc" id="vinyl-disc">
+              <div class="vinyl-label" id="vinyl-label">PLAY</div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <span class="sticker-tag" id="now-playing-artist">Elige un vinilo</span>
+              <span class="eq-bars" id="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+            </div>
+            <h3 id="now-playing-title" style="font-size:1.85rem; margin:0.55rem 0 0.35rem;">Toca una canción abajo</h3>
+            <p id="now-playing-note" class="font-hand" style="font-size:1.58rem; color:var(--gold-star); margin-bottom:1.1rem;">
+              La aguja bajará al disco y sonará una melodía suave mientras lees la dedicatoria.
+            </p>
+            <div id="songs-list" style="display:flex; flex-wrap:wrap; gap:0.6rem;"></div>
+
+            <form id="add-song-form" style="display:none; margin-top:1.2rem; padding-top:1rem; border-top:1px dashed var(--border-subtle);">
+              <div class="grid-3">
+                <div class="form-group">
+                  <label for="sg-title">Título</label>
+                  <input class="input" id="sg-title" type="text" placeholder="Nombre de la canción" required maxlength="40" />
+                </div>
+                <div class="form-group">
+                  <label for="sg-artist">Vibra / Artista</label>
+                  <input class="input" id="sg-artist" type="text" placeholder="Ej. Noche tranquila" required maxlength="36" />
+                </div>
+                <div class="form-group">
+                  <label for="sg-note">Tu frase dedicada</label>
+                  <input class="input" id="sg-note" type="text" placeholder="¿Por qué te recuerda a ella?" required maxlength="140" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Agregar disco</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ORÁCULO HOLOGRÁFICO -->
+      <section class="section reveal">
+        <div class="section-header">
+          <div>
+            <span class="sticker-tag">Lectura coqueta</span>
+            <h2 style="margin-top:0.45rem;">Elige una carta del oráculo</h2>
+          </div>
+          <p class="section-subtitle">Mueve el cursor encima para ver el brillo holográfico y toca para voltear.</p>
+        </div>
+
+        <div class="oracle-grid" id="oracle-grid"></div>
+      </section>
+
+      <!-- 3. RULETA A DISTANCIA -->
+      <section class="section reveal">
+        <div class="section-header">
+          <div>
+            <span class="sticker-tag">Retos y llamadas</span>
+            <h2 style="margin-top:0.45rem;">Ruleta de Planes a Distancia</h2>
+          </div>
+        </div>
+
+        <div class="scrap-card wheel-layout">
+          <div class="wheel-box">
+            <div class="wheel-pointer" aria-hidden="true"></div>
+            <canvas id="wheel-canvas" width="340" height="340"></canvas>
+          </div>
+
+          <div>
+            <span class="sticker-tag">Resultado</span>
+            <h3 id="wheel-result" style="font-size:1.75rem; margin:0.75rem 0 0.6rem;">Gira la ruleta para elegir nuestro próximo plan</h3>
+            <p style="color:var(--ink-secondary); margin-bottom:1.2rem;">
+              Todos los planes están pensados para disfrutarse entre dos países. También puedes añadir ideas tuyas.
+            </p>
+            <div style="margin-bottom:1.3rem;">
+              <button class="btn btn-primary" id="spin-wheel-btn" type="button">Girar ruleta</button>
+            </div>
+            <form id="add-plan-form" style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+              <input class="input" id="new-plan-input" type="text" placeholder="Agregar otro plan a distancia..." maxlength="44" style="flex:1 1 200px;" required />
+              <button class="btn btn-secondary btn-sm" type="submit">Agregar</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CONSTELACIÓN -->
+      <section class="section reveal">
+        <div class="section-header">
+          <div>
+            <span class="sticker-tag">Cielo compartido</span>
+            <h2 style="margin-top:0.45rem;">Une las Estrellas (del 1 al 9)</h2>
+          </div>
+        </div>
+
+        <div class="scrap-card" style="padding:1.1rem;">
+          <canvas id="constellation-canvas" width="900" height="360"></canvas>
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.8rem; margin-top:1rem;">
+            <span class="font-mono" style="font-size:0.84rem; color:var(--gold-star);" id="constellation-status">Siguiente estrella: #1</span>
+            <button class="btn btn-secondary btn-sm" id="constellation-reset" type="button">Reiniciar cielo</button>
+          </div>
+          <div id="constellation-secret" class="pastel-note blush" style="display:none; margin-top:1rem;">
+            <span class="sticker-tag" style="color:#be185d;">Constelación completada</span>
+            <p class="font-hand" style="font-size:1.65rem; margin-top:0.35rem;">
+              "Aunque estés en otro mapa, las líneas más lindas siempre encuentran cómo cruzarse."
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. BUZÓN EN AVIÓN DE PAPEL -->
+      <section class="section reveal">
+        <div class="section-header">
+          <div>
+            <span class="sticker-tag">Correo aéreo</span>
+            <h2 style="margin-top:0.45rem;">Tu turno: manda un avión de papel de vuelta</h2>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <form class="scrap-card" id="reply-form">
+            <div class="form-group">
+              <label for="reply-author">Tu nombre o apodo</label>
+              <input class="input" id="reply-author" type="text" placeholder="Ej. Desde mi país" maxlength="32" required />
+            </div>
+            <div class="form-group">
+              <label for="reply-text">Mensaje</label>
+              <textarea class="textarea" id="reply-text" placeholder="Cuéntame qué te gustó o qué reto nos toca..." maxlength="260" required></textarea>
+            </div>
+            <button class="btn btn-rose" type="submit">Lanzar avión al muro</button>
+          </form>
+
+          <div class="sticky-board" id="sticky-board"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Música y Planes · Universo Azul Marino &amp; Morado</span>
+        <a href="index.html" style="color:var(--rose-pop); text-decoration:none; font-weight:700;">← Volver al inicio</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/actividades.js"></script>
+</body>
+</html>

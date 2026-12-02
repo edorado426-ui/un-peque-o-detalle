@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Ti · Cielo Azul Marino y Morado</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="dot-grid-layer" aria-hidden="true"></div>
+  <canvas id="dynamic-bg" aria-hidden="true"></canvas>
+
+  <div class="site-wrapper">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M12 21s-7-4.35-9.33-8.33C.9 9.63 2.52 5.5 6.3 4.65c2.2-.5 4.24.47 5.7 2.15 1.46-1.68 3.5-2.65 5.7-2.15 3.78.85 5.4 4.98 3.63 8.02C19 16.65 12 21 12 21z"/>
+            </svg>
+          </span>
+          <span id="nav-brand-name">Para Ti</span>
+        </a>
+
+        <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Abrir menú">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+
+        <nav>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html" class="active">Inicio</a></li>
+            <li><a href="tarjetas.html">Frases y Vales</a></li>
+            <li><a href="mascotas.html">Mascota</a></li>
+            <li><a href="juegos.html">Minijuegos</a></li>
+            <li><a href="actividades.html">Música y Planes</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="sound-toggle" type="button" title="Sonido"></button>
+          <button class="icon-btn" id="theme-toggle" type="button" title="Cambiar ambiente"></button>
+          <button class="icon-btn accent-pill" data-open-author type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+            <span>Mis Frases</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="ribbon-marquee" aria-label="Frases dedicadas">
+      <div class="ribbon-track" id="ribbon-track"></div>
+    </div>
+
+    <main class="container">
+      <!-- HERO ASIMÉTRICO + SOBRE EN LIBRETA -->
+      <section class="hero-layout">
+        <div class="hero-copy reveal">
+          <span class="sticker-tag">Otro país · Mismo cielo nocturno</span>
+          <h1>
+            <span id="hero-headline">Aunque nos separe un mapa entero, este pequeño detalle es para ti>
+            <span class="grad-text" id="hero-recipient">ti</span>.
+          </h1>
+          <p id="hero-subtitle" style="color:var(--ink-secondary); font-size:1.06rem; margin-bottom:1.55rem;"></p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.85rem; align-items:center;">
+            <button class="btn btn-primary" id="open-envelope-cta" type="button">mirala para leerla</button>
+            <a href="tarjetas.html" class="btn btn-rose">Arrancar cosas por ahi</a>
+            <a href="mascotas.html" class="btn btn-secondary">Ver a tu mascota</a>
+          </div>
+          <p class="doodle-note" style="margin-top:1.1rem;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 12c4-6 11-6 15 0"/><path d="m15 8 4 4-4 4"/>
+            </svg>
+            <span>si quieres ver algo dale click a la de la derecha</span>
+          </p>
+        </div>
+
+        <div class="envelope-stage reveal">
+          <div class="envelope-card tape-corners" id="main-envelope" role="button" tabindex="0" aria-label="Abrir carta principal">
+            <div class="envelope-flap"></div>
+            <div class="wax-seal" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 21s-7-4.35-9.33-8.33C.9 9.63 2.52 5.5 6.3 4.65c2.2-.5 4.24.47 5.7 2.15 1.46-1.68 3.5-2.65 5.7-2.15 3.78.85 5.4 4.98 3.63 8.02C19 16.65 12 21 12 21z"/>
+              </svg>
+            </div>
+            <div class="envelope-closed-hint">
+              <p class="font-hand" style="font-size:1.85rem;">Para <span id="env-recipient">ti</span></p>
+              <p style="font-size:0.86rem; color:#d5ccf0;">toca el sello para mirar mi motivo.</p>
+            </div>
+
+            <article class="letter-sheet notebook-paper">
+              <p class="font-hand" style="font-size:1.95rem; color:#6d28d9; margin-bottom:0.45rem;" id="letter-salutation">Hola, tú:</p>
+              <div style="font-size:0.97rem; white-space:pre-line; margin-bottom:1rem; color:#241e44;" id="letter-body"></div>
+              <p class="font-hand" style="font-size:1.6rem; text-align:right; color:#be185d;" id="letter-sign"></p>
+              <div style="margin-top:0.9rem; display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                <span class="font-mono" style="font-size:0.72rem; color:#6b5b95;" id="letter-from-badge"></span>
+                <button type="button" class="btn btn-secondary btn-sm" style="background:#f3ecff; color:#1a1635;" data-open-author>Editar carta</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PUENTE ENTRE DOS PAÍSES (RELOJ EN VIVO + AVIÓN DE PAPEL) -->
+      <section class="sky-bridge-card holo-tilt reveal">
+        <div class="bridge-grid">
+          <div>
+            <span class="sticker-tag">Desde aquí</span>
+            <h3 id="my-country-label" style="font-size:1.45rem; margin-top:0.4rem;">Mi ciudad</h3>
+            <p class="font-mono" id="my-clock" style="font-size:1.75rem; font-weight:700; color:var(--purple-bright);">--:--</p>
+          </div>
+
+          <div class="flight-arc-wrap" aria-hidden="true">
+            <svg width="200" height="70" viewBox="0 0 200 70">
+              <path d="M12 56 Q100 6 188 56" fill="none" stroke="rgba(252,211,77,0.45)" stroke-width="2" stroke-dasharray="5 6"/>
+              <circle cx="12" cy="56" r="4.5" fill="#a78bfa"/>
+              <circle cx="188" cy="56" r="4.5" fill="#f472b6"/>
+            </svg>
+            <div class="plane-runner" style="position:absolute;">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="#fcd34d">
+                <path d="m22 2-7 20-4-9-9-4Z"/>
+              </svg>
+            </div>
+          </div>
+
+          <div style="text-align:right;">
+            <span class="sticker-tag" style="color:var(--rose-pop);">Hasta tu país</span>
+            <h3 id="her-country-label" style="font-size:1.45rem; margin-top:0.4rem;">Tu país</h3>
+            <p class="font-mono" id="her-clock" style="font-size:1.75rem; font-weight:700; color:var(--rose-pop);">--:--</p>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-top:0.9rem; padding-top:0.8rem; border-top:1px dashed var(--border-subtle);">
+          <p class="font-hand" style="font-size:1.38rem; color:var(--gold-star);" id="timezone-diff-note">Calculando diferencia entre nuestros cielos...</p>
+          <button type="button" class="btn btn-secondary btn-sm" data-open-author>Ajustar países y horas</button>
+        </div>
+      </section>
+
+      <!-- BARRA DE RECORRIDO -->
+      <section class="scrap-card reveal" style="padding:1rem 1.4rem; margin-bottom:2rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem;">
+        <div>
+          <strong style="font-size:0.95rem;">Progreso de este pequeño detalle.</strong>
+          <p style="font-size:0.82rem; color:var(--ink-secondary);">cada cosa aqui puede sumar algo nuevo, quien sabe</p>
+        </div>
+        <div style="flex:1 1 220px; height:10px; border-radius:999px; background:rgba(255,255,255,0.12); overflow:hidden;">
+          <div id="journey-bar-fill" style="height:100%; width:0%; background:linear-gradient(90deg, var(--purple-main), var(--rose-pop), var(--gold-star)); border-radius:999px; transition:width 0.6s ease;"></div>
+        </div>
+        <span class="font-mono" id="journey-percent" style="font-weight:700; color:var(--gold-star);">0%</span>
+      </section>
+
+      <!-- JARDÍN NOCTURNO CON REGADERA MÁGICA -->
+      <section class="section reveal">
+        <div class="section-header">
+          <div>
+            <span class="sticker-tag">Una actividad para ti.</span>
+            <h2 style="margin-top:0.45rem;">Hazlas florecer para leer algunas cosas q pienso</h2>
+          </div>
+          <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-rose btn-sm" id="water-garden-btn">Regar todo con chispas</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="toggle-add-flower">+ Plantar flor con frase</button>
+          </div>
+        </div>
+
+        <div class="garden-bed" id="garden-bed">
+          <div id="flower-message-banner" class="pastel-note cream pinned-card" style="display:none; margin-bottom:1.1rem;">
+            <strong id="flower-banner-name" style="color:#6d28d9; font-family:var(--font-mono); font-size:0.78rem;"></strong>
+            <p id="flower-banner-phrase" class="font-hand" style="font-size:1.68rem; margin-top:0.2rem;"></p>
+          </div>
+
+          <div class="flower-pots-grid" id="flower-pots-grid"></div>
+
+          <form id="add-flower-form" style="display:none; margin-top:1.3rem; padding-top:1.2rem; border-top:1px dashed var(--border-strong);">
+            <div class="grid-3">
+              <div class="form-group">
+                <label for="new-flower-name">Nombre de la flor</label>
+                <input class="input" id="new-flower-name" type="text" placeholder="Ej. Violeta Nocturna" maxlength="26" required />
+              </div>
+              <div class="form-group">
+                <label for="new-flower-color">Color</label>
+                <select class="select" id="new-flower-color">
+                  <option value="#a78bfa">Morado Lavanda</option>
+                  <option value="#60a5fa">Azul Marino Claro</option>
+                  <option value="#f472b6">Rosa Crepúsculo</option>
+                  <option value="#fcd34d">Dorado Estrella</option>
+                  <option value="#5eead4">Menta Suave</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="new-flower-phrase">Frase coqueta o linda</label>
+                <input class="input" id="new-flower-phrase" type="text" placeholder="Tu mensaje al florecer..." maxlength="150" required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Plantar flor</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- MURO ESPARCIDO DE TARJETAS COQUETAS -->
+      <section class="section reveal">
+        <div class="section-header">
+          <div>
+            <span class="sticker-tag">Notas clavadas con pin</span>
+            <h2 style="margin-top:0.45rem;">Tres confesiones dobladas a mano</h2>
+          </div>
+          <a href="tarjetas.html" class="btn btn-secondary btn-sm">Ver margarita, vales y tarro </a>
+        </div>
+        <div class="scattered-wall" id="home-flip-grid"></div>
+      </section>
+
+      <!-- COLLAGE DE ACCESOS EN POLAROIDS INCLINADAS -->
+      <section class="section reveal">
+        <div class="section-header">
+          <div>
+            <span class="sticker-tag">Por todo el tablero</span>
+            <h2 style="margin-top:0.45rem;">¿Por dónde curioseas ahora?</h2>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <a href="tarjetas.html" class="polaroid-card pinned-card holo-tilt">
+            <div class="polaroid-art navy-purple">
+              <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
+              </svg>
+            </div>
+            <strong class="font-hand" style="font-size:1.55rem;">Pétalos, Vales &amp; Polaroids</strong>
+            <p style="font-size:0.85rem; color:#4b446c;">Margarita interactiva, vales para videollamada, tarro con luciérnagas y cabinas PNG.</p>
+          </a>
+
+          <a href="mascotas.html" class="polaroid-card pinned-card pin-blue holo-tilt">
+            <div class="polaroid-art plum-rose">
+              <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M4 10V4l4 3h8l4-3v6a8 8 0 0 1-16 0Z"/><circle cx="9" cy="11" r="1"/><circle cx="15" cy="11" r="1"/>
+              </svg>
+            </div>
+            <strong class="font-hand" style="font-size:1.55rem;">Cuarto de tu Mascota</strong>
+            <p style="font-size:0.85rem; color:#4b446c;">Elige gatito, perrito o conejito, juega bajo la ventana nocturna y lee sus recados.</p>
+          </a>
+
+          <a href="juegos.html" class="polaroid-card pinned-card pin-gold holo-tilt">
+            <div class="polaroid-art indigo-mint">
+              <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="2" y="6" width="20" height="12" rx="5"/><path d="M6 12h4m-2-2v4"/><circle cx="15" cy="11" r="1"/><circle cx="17" cy="13" r="1"/>
+              </svg>
+            </div>
+            <strong class="font-hand" style="font-size:1.55rem;">5 Juegos &amp; Dilemas</strong>
+            <p style="font-size:0.85rem; color:#4b446c;">Salto con mascota, estalla-burbujas, memorama, sopa de letras y ¿qué prefieres? coqueto.</p>
+          </a>
+
+          <a href="actividades.html" class="polaroid-card pinned-card holo-tilt">
+            <div class="polaroid-art violet-gold">
+              <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v3"/>
+              </svg>
+            </div>
+            <strong class="font-hand" style="font-size:1.55rem;">Tocadiscos &amp; Avión</strong>
+            <p style="font-size:0.85rem; color:#4b446c;">Vinilos con aguja animada, oráculo 3D, ruleta a distancia, constelación y buzón volador.</p>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Scrapbook en azul marino y morado · <span id="footer-signature"></span></span>
+        <span>Tus frases y avances se guardan en este navegador.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

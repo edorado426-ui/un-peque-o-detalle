@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frases, Pétalos, Vales y Polaroids · Para Ti</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="dot-grid-layer" aria-hidden="true"></div>
+  <canvas id="dynamic-bg" aria-hidden="true"></canvas>
+
+  <div class="site-wrapper">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M12 21s-7-4.35-9.33-8.33C.9 9.63 2.52 5.5 6.3 4.65c2.2-.5 4.24.47 5.7 2.15 1.46-1.68 3.5-2.65 5.7-2.15 3.78.85 5.4 4.98 3.63 8.02C19 16.65 12 21 12 21z"/>
+            </svg>
+          </span>
+          <span>Para Ti</span>
+        </a>
+
+        <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Abrir menú">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+
+        <nav>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="tarjetas.html" class="active">Frases y Vales</a></li>
+            <li><a href="mascotas.html">Mascota</a></li>
+            <li><a href="juegos.html">Minijuegos</a></li>
+            <li><a href="actividades.html">Música y Planes</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="sound-toggle" type="button"></button>
+          <button class="icon-btn" id="theme-toggle" type="button"></button>
+          <button class="icon-btn accent-pill" data-open-author type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+            <span>Mis Frases</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="page-hero reveal">
+        <span class="sticker-tag">Tablero de Frases &amp; Detalles A Distancia</span>
+        <h1 style="font-size: clamp(2.1rem, 4.3vw, 3.25rem); margin: 0.7rem 0 0.75rem;">
+          Pétalos coquetos, vales para videollamada y Polaroids
+        </h1>
+        <p class="section-subtitle">
+          Arranca pétalos de la margarita, canjea vales diseñados para vernos aunque estemos en países distintos, saca papelitos del tarro o arma tus propias postales con stickers.
+        </p>
+      </section>
+
+      <!-- 1. MARGARITA INTERACTIVA "ARRANCA UN PÉTALO" -->
+      <section class="section reveal">
+        <div class="section-header">
+          <div>
+            <span class="sticker-tag">Dinámica floral</span>
+            <h2 style="margin-top:0.45rem;">Arranca un pétalo de la margarita</h2>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="reset-daisy-btn">Regenerar pétalos</button>
+        </div>
+
+        <div class="scrap-card daisy-stage tape-corners">
+          <div class="daisy-svg-wrap" id="daisy-wrap"></div>
+
+          <div>
+            <span class="sticker-tag" id="daisy-counter">8 pétalos restantes</span>
+            <h3 style="font-size:1.7rem; margin:0.65rem 0 0.45rem;">Cada pétalo suelta una confesión</h3>
+            <div class="notebook-paper" style="margin-top:0.8rem;">
+              <p id="daisy-phrase" class="font-hand" style="font-size:1.75rem; line-height:1.3;">
+                Toca cualquier pétalo morado o azul de la flor para descubrir qué dice.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CUPONERA DE VALES A DISTANCIA -->
+      <section class="section reveal">
+        <div class="section-header">
+          <div>
+            <span class="sticker-tag">Vales a kilómetros</span>
+            <h2 style="margin-top:0.45rem;">Cuponera para cobrar por chat o llamada</h2>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="toggle-add-voucher">+ Crear vale nuevo</button>
+        </div>
+
+        <form id="add-voucher-form" class="scrap-card" style="display:none; margin-bottom:1.4rem;">
+          <h3 style="font-size:1.35rem; margin-bottom:0.8rem;">Agregar un vale a distancia</h3>
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="v-title">Título del vale</label>
+              <input class="input" id="v-title" type="text" placeholder="Ej. Llamada nocturna" maxlength="36" required />
+            </div>
+            <div class="form-group">
+              <label for="v-tag">Etiqueta</label>
+              <input class="input" id="v-tag" type="text" placeholder="Ej. Chat, Llamada" maxlength="20" required />
+            </div>
+            <div class="form-group">
+              <label for="v-desc">Descripción</label>
+              <input class="input" id="v-desc" type="text" placeholder="¿En qué consiste?" maxlength="110" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Guardar vale</button>
+        </form>
+
+        <div class="vouchers-grid" id="vouchers-grid"></div>
+      </section>
+
+      <!-- 3. TARRO DE LUCIÉRNAGAS Y NOTAS -->
+      <section class="section reveal">
+        <div class="section-header">
+          <div>
+            <span class="sticker-tag">Frasco luminoso</span>
+            <h2 style="margin-top:0.45rem;">El Tarro de Luciérnagas y Frases</h2>
+          </div>
+          <span class="font-mono" style="font-size:0.84rem; color:var(--gold-star);" id="jar-count-label">0 notas guardadas</span>
+        </div>
+
+        <div class="jar-stage">
+          <div class="jar-vessel" id="jar-trigger" role="button" tabindex="0">
+            <span class="jar-firefly" style="top:35%; left:22%;"></span>
+            <span class="jar-firefly" style="top:52%; left:68%; animation-delay:0.8s;"></span>
+            <span class="jar-firefly" style="top:26%; left:54%; animation-delay:1.6s;"></span>
+            <div class="jar-slips" id="jar-slips"></div>
+            <p class="font-hand" style="font-size:1.55rem; color:#fff; z-index:2;">Toca el frasco</p>
+            <span style="font-size:0.8rem; color:var(--ink-secondary); z-index:2;">para sacar una frase</span>
+          </div>
+
+          <div class="notebook-paper pinned-card" id="drawn-note-box" style="min-height:245px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <span class="sticker-tag" style="color:#6d28d9; border-color:#c4b5fd;" id="drawn-tag">Listo para abrir</span>
+              <h3 id="drawn-title" style="font-size:1.8rem; margin:0.7rem 0 0.45rem;">Saca una nota del tarro</h3>
+              <p id="drawn-text" style="font-size:1.03rem; color:#2f2852;">
+                Hay confesiones suaves, detalles curiosos y frases pensadas para la distancia. También puedes escribir las tuyas.
+              </p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.75rem; justify-content:space-between; align-items:center; margin-top:1.3rem;">
+              <span class="font-hand" style="font-size:1.45rem; color:#be185d;" id="drawn-author"></span>
+              <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" id="draw-another-btn" type="button">Sacar otra frase</button>
+                <button class="btn btn-secondary btn-sm" style="background:#efe6ff; color:#1a1635;" id="toggle-add-note-btn" type="button">+ Escribir frase</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="scrap-card" id="add-note-panel" style="display:none; margin-top:1.4rem;">
+          <h3 style="font-size:1.4rem; margin-bottom:0.85rem;">Agregar frase nueva al tarro</h3>
+          <form id="add-jar-note-form">
+            <div class="grid-3">
+              <div class="form-group">
+                <label for="new-note-tag">Etiqueta</label>
+                <input class="input" id="new-note-tag" type="text" placeholder="Ej. Confesión" required maxlength="28" />
+              </div>
+              <div class="form-group">
+                <label for="new-note-title">Título</label>
+                <input class="input" id="new-note-title" type="text" placeholder="Ej. Pensando en ti" required maxlength="50" />
+              </div>
+              <div class="form-group">
+                <label for="new-note-author">Firma</label>
+                <input class="input" id="new-note-author" type="text" placeholder="Yo" maxlength="30" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="new-note-text">Tu frase</label>
+              <textarea class="textarea" id="new-note-text" placeholder="Escribe algo con coquetería o cariño..." required maxlength="360"></textarea>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:0.6rem;">
+              <button type="button" class="btn btn-secondary btn-sm" id="cancel-add-note">Cancelar</button>
+              <button type="submit" class="btn btn-primary btn-sm">Guardar frase</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. RASPA Y DESCUBRE -->
+      <section class="section reveal">
+        <div class="section-header">
+          <div>
+            <span class="sticker-tag">Capa holográfica</span>
+            <h2 style="margin-top:0.45rem;">Tarjetas Raspa y Descubre</h2>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="toggle-add-scratch">+ Ocultar nueva frase</button>
+        </div>
+
+        <form id="add-scratch-form" class="scrap-card" style="display:none; margin-bottom:1.4rem;">
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="sc-label">Texto de cubierta</label>
+              <input class="input" id="sc-label" type="text" placeholder="Ej. Raspa aquí · Secreto" required maxlength="34" />
+            </div>
+            <div class="form-group">
+              <label for="sc-title">Título oculto</label>
+              <input class="input" id="sc-title" type="text" placeholder="Ej. Te confieso..." required maxlength="34" />
+            </div>
+            <div class="form-group">
+              <label for="sc-msg">Frase escondida</label>
+              <input class="input" id="sc-msg" type="text" placeholder="Tu mensaje secreto..." required maxlength="140" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Crear tarjeta raspable</button>
+        </form>
+
+        <div class="scratch-grid" id="scratch-grid"></div>
+      </section>
+
+      <!-- 5. ESTUDIO DE POLAROID CON STICKERS VECTORIALES -->
+      <section class="section reveal">
+        <div class="section-header">
+          <div>
+            <span class="sticker-tag">Cabina Scrapbook</span>
+            <h2 style="margin-top:0.45rem;">Diseña una Polaroid con Stickers</h2>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <form class="scrap-card" id="postcard-form">
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="pc-title">Título de la Polaroid</label>
+                <input class="input" id="pc-title" type="text" value="Entre dos países" maxlength="40" required />
+              </div>
+              <div class="form-group">
+                <label for="pc-style">Paleta de color</label>
+                <select class="select" id="pc-style">
+                  <option value="navy">Azul Marino Estrellado</option>
+                  <option value="purple">Morado Lavanda</option>
+                  <option value="blush">Rosa &amp; Lila Pastel</option>
+                  <option value="cream">Crema Clásico</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="pc-to">Para:</label>
+                <input class="input" id="pc-to" type="text" value="Ti" maxlength="32" required />
+              </div>
+              <div class="form-group">
+                <label for="pc-from">De:</label>
+                <input class="input" id="pc-from" type="text" value="Yo" maxlength="32" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Stickers ilustrados</label>
+              <div style="display:flex; flex-wrap:wrap; gap:0.5rem;" id="sticker-picker">
+                <button type="button" class="btn btn-primary btn-sm sticker-choice active" data-sticker="butterfly">Mariposa</button>
+                <button type="button" class="btn btn-primary btn-sm sticker-choice active" data-sticker="star">Estrella</button>
+                <button type="button" class="btn btn-secondary btn-sm sticker-choice" data-sticker="paw">Patita</button>
+                <button type="button" class="btn btn-secondary btn-sm sticker-choice" data-sticker="moon">Luna</button>
+                <button type="button" class="btn btn-secondary btn-sm sticker-choice" data-sticker="heart">Corazón</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="pc-body">Frase dedicada</label>
+              <textarea class="textarea" id="pc-body" maxlength="260" required>Aunque haya kilómetros de distancia, siempre me da gusto ver tu nombre aparecer en mi pantalla.</textarea>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.65rem; justify-content:space-between;">
+              <button type="button" class="btn btn-rose" id="download-postcard-btn">Descargar PNG</button>
+              <button type="submit" class="btn btn-primary">Guardar en el álbum</button>
+            </div>
+          </form>
+
+          <div>
+            <div class="scrap-card tape-corners holo-tilt" id="postcard-preview" style="min-height:310px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                <div>
+                  <span class="font-mono" style="font-size:0.72rem; opacity:0.8;">POLAROID DEDICADA</span>
+                  <h3 id="pv-title" style="font-size:1.7rem; margin-top:0.2rem;">Entre dos países</h3>
+                </div>
+                <div id="pv-stickers" style="display:flex; gap:0.35rem; align-items:center;"></div>
+              </div>
+
+              <p id="pv-body" class="font-hand" style="font-size:1.65rem; margin:1.2rem 0; line-height:1.35;"></p>
+
+              <div style="display:flex; justify-content:space-between; border-top:1px dashed currentColor; padding-top:0.8rem;">
+                <span class="font-hand" style="font-size:1.35rem;">Para: <span id="pv-to">Ti</span></span>
+                <span class="font-hand" style="font-size:1.35rem;">De: <span id="pv-from">Yo</span></span>
+              </div>
+            </div>
+
+            <div style="margin-top:1.4rem;">
+              <h4 style="font-family:var(--font-display); font-size:1.3rem; margin-bottom:0.7rem;">Álbum guardado</h4>
+              <div id="saved-postcards-list" style="display:flex; flex-direction:column; gap:0.75rem;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Frases y Vales · Universo Azul Marino &amp; Morado</span>
+        <a href="mascotas.html" style="color:var(--rose-pop); text-decoration:none; font-weight:700;">Visitar a tu Mascota →</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/tarjetas.js"></script>
+</body>
+</html>

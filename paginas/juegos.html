@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minijuegos y Dilemas · Para Ti</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="dot-grid-layer" aria-hidden="true"></div>
+  <canvas id="dynamic-bg" aria-hidden="true"></canvas>
+
+  <div class="site-wrapper">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M12 21s-7-4.35-9.33-8.33C.9 9.63 2.52 5.5 6.3 4.65c2.2-.5 4.24.47 5.7 2.15 1.46-1.68 3.5-2.65 5.7-2.15 3.78.85 5.4 4.98 3.63 8.02C19 16.65 12 21 12 21z"/>
+            </svg>
+          </span>
+          <span>Para Ti</span>
+        </a>
+
+        <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Abrir menú">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+
+        <nav>
+          <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="tarjetas.html">Frases y Vales</a></li>
+            <li><a href="mascotas.html">Mascota</a></li>
+            <li><a href="juegos.html" class="active">Minijuegos</a></li>
+            <li><a href="actividades.html">Música y Planes</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="icon-btn" id="sound-toggle" type="button"></button>
+          <button class="icon-btn" id="theme-toggle" type="button"></button>
+          <button class="icon-btn accent-pill" data-open-author type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>
+            </svg>
+            <span>Mis Frases</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="page-hero reveal">
+        <span class="sticker-tag">Arcade &amp; Juegos Coquetos</span>
+        <h1 style="font-size: clamp(2.1rem, 4.3vw, 3.25rem); margin: 0.7rem 0 0.75rem;">
+          Cinco dinámicas para jugar y picarse un poco
+        </h1>
+        <p class="section-subtitle">
+          Corre con tu mascota bajo las estrellas, revienta burbujas en combo, resuelve el memorama y la sopa de palabras, o responde dilemas a distancia.
+        </p>
+      </section>
+
+      <div class="tabs-bar reveal" role="tablist">
+        <button class="tab-btn active" data-game-tab="runner" type="button">01 · Salto con Mascota</button>
+        <button class="tab-btn" data-game-tab="bubbles" type="button">02 · Burbujas Mágicas</button>
+        <button class="tab-btn" data-game-tab="memory" type="button">03 · Memorama</button>
+        <button class="tab-btn" data-game-tab="wordsearch" type="button">04 · Sopa de Palabras</button>
+        <button class="tab-btn" data-game-tab="wyr" type="button">05 · ¿Qué prefieres?</button>
+      </div>
+
+      <!-- 1. CARRERA CON MASCOTA -->
+      <section class="game-panel active scrap-card" id="panel-runner">
+        <div class="game-hud">
+          <div>
+            <h2 style="font-size:1.5rem;">Aventura Nocturna con <span id="runner-pet-name">Nube</span></h2>
+            <p style="font-size:0.86rem; color:var(--ink-secondary);">Toca, haz clic o pulsa Espacio para saltar (permite doble salto). Atrapa estrellas y sobres morados.</p>
+          </div>
+          <div class="hud-stats">
+            <span>Puntos: <strong id="run-score">0</strong></span>
+            <span>Récord: <strong id="run-best">0</strong></span>
+          </div>
+          <button class="btn btn-primary btn-sm" id="run-start-btn" type="button">Iniciar carrera</button>
+        </div>
+
+        <div class="canvas-arcade-box">
+          <canvas id="runner-canvas" width="820" height="360"></canvas>
+        </div>
+
+        <div id="run-phrase-toast" class="notebook-paper" style="display:none; margin-top:1.1rem; padding:1rem 1.4rem 1rem 2.2rem;">
+          <span class="font-mono" style="font-size:0.74rem; color:#6d28d9;">SOBRE ATRAPADO EN EL CAMINO:</span>
+          <p id="run-phrase-text" class="font-hand" style="font-size:1.55rem; margin-top:0.2rem;"></p>
+        </div>
+      </section>
+
+      <!-- 2. BURBUJAS -->
+      <section class="game-panel scrap-card" id="panel-bubbles">
+        <div class="game-hud">
+          <div>
+            <h2 style="font-size:1.5rem;">Estalla Burbujas &amp; Destellos</h2>
+            <p style="font-size:0.86rem; color:var(--ink-secondary);">Revienta burbujas moradas y doradas en 30 segundos. Enlaza toques rápidos para multiplicar combo.</p>
+          </div>
+          <div class="hud-stats">
+            <span>Puntos: <strong id="bub-score">0</strong></span>
+            <span>Combo: <strong id="bub-combo">x1</strong></span>
+            <span>Tiempo: <strong id="bub-time">30s</strong></span>
+            <span>Récord: <strong id="bub-best">0</strong></span>
+          </div>
+          <button class="btn btn-rose btn-sm" id="bub-start-btn" type="button">Jugar ronda (30s)</button>
+        </div>
+
+        <div class="canvas-arcade-box">
+          <canvas id="bubbles-canvas" width="820" height="390"></canvas>
+        </div>
+
+        <div id="bub-reward" class="pastel-note blush" style="display:none; margin-top:1.1rem;">
+          <span class="sticker-tag" style="color:#be185d;">Meta superada (15+ puntos)</span>
+          <p class="font-hand" style="font-size:1.55rem; margin-top:0.35rem;">
+            "Tienes reflejos de campeonato… ahora falta ver qué tan rápida eres contestando en el chat."
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. MEMORAMA -->
+      <section class="game-panel scrap-card" id="panel-memory">
+        <div class="game-hud">
+          <div>
+            <h2 style="font-size:1.5rem;">Memorama de Pequeños Detalles</h2>
+            <p style="font-size:0.86rem; color:var(--ink-secondary);">Encuentra los 8 pares ilustrados.</p>
+          </div>
+          <div class="hud-stats">
+            <span>Movimientos: <strong id="mem-moves">0</strong></span>
+            <span>Pares: <strong id="mem-pairs">0/8</strong></span>
+            <span>Tiempo: <strong id="mem-time">00:00</strong></span>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="mem-reset" type="button">Barajar de nuevo</button>
+        </div>
+
+        <div class="memory-board" id="memory-board"></div>
+
+        <div id="mem-reward" class="pastel-note" style="display:none; margin-top:1.4rem;">
+          <span class="sticker-tag" style="color:#6d28d9;">Nota desbloqueada</span>
+          <p class="font-hand" style="font-size:1.55rem; margin-top:0.45rem;">
+            "Tienes buena memoria para los detalles… igual que yo recordando tus colores favoritos."
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. SOPA DE LETRAS -->
+      <section class="game-panel scrap-card" id="panel-wordsearch">
+        <div class="game-hud">
+          <div>
+            <h2 style="font-size:1.5rem;">Sopa de Palabras</h2>
+            <p style="font-size:0.86rem; color:var(--ink-secondary);">Arrastra de la primera letra a la última para descubrir cada palabra y su nota.</p>
+          </div>
+          <div class="hud-stats">
+            <span>Encontradas: <strong id="ws-found-count">0/6</strong></span>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="ws-reset" type="button">Nuevo tablero</button>
+        </div>
+
+        <div class="wordsearch-layout">
+          <div class="ws-grid" id="ws-grid"></div>
+          <div>
+            <h3 style="font-size:1.35rem; margin-bottom:0.75rem;">Palabras escondidas</h3>
+            <div id="ws-word-list" style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.25rem;"></div>
+            <div id="ws-notes-unlocked" style="display:flex; flex-direction:column; gap:0.65rem;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ¿QUÉ PREFIERES? COQUETO A DISTANCIA -->
+      <section class="game-panel scrap-card" id="panel-wyr">
+        <div class="game-hud">
+          <div>
+            <h2 style="font-size:1.5rem;">¿Qué prefieres? (Edición a distancia)</h2>
+            <p style="font-size:0.86rem; color:var(--ink-secondary);">Elige entre dos opciones y mira qué te respondo. Luego me cuentas qué escogiste.</p>
+          </div>
+          <div class="hud-stats">
+            <span>Pregunta: <strong id="wyr-index">1/4</strong></span>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="wyr-next-btn" type="button">Siguiente pregunta →</button>
+        </div>
+
+        <div style="max-width:740px; margin:0 auto;">
+          <h3 id="wyr-question" style="font-size:1.7rem; text-align:center; margin-bottom:1.4rem;"></h3>
+          <div class="grid-2" id="wyr-options"></div>
+          <div id="wyr-reply-box" class="notebook-paper pinned-card" style="display:none; margin-top:1.5rem;">
+            <span class="sticker-tag" style="color:#be185d;">Lo que pienso si eliges eso:</span>
+            <p id="wyr-reply-text" class="font-hand" style="font-size:1.7rem; margin-top:0.4rem;"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Minijuegos · Universo Azul Marino &amp; Morado</span>
+        <a href="actividades.html" style="color:var(--rose-pop); text-decoration:none; font-weight:700;">Ir a Música y Planes →</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/juegos.js"></script>
+</body>
+</html>
